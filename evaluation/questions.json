@@ -1,0 +1,10 @@
+[
+  {
+    "question": "What is a Kubernetes Service?",
+    "expected_keywords": ["Service", "Pods", "network", "exposing"]
+  },
+  {
+    "question": "What are the types of Kubernetes Services?",
+    "expected_keywords": ["ClusterIP", "NodePort", "LoadBalancer", "ExternalName"]
+  }
+]

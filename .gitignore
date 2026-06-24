@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+__pycache__
+
+# Environment variables
+.env
+.env.local
+.env.docker
+
+# IDE
+.vscode/
+.idea/
+
+# Database
+*.db
+
+# Testing
+.pytest_cache/
+
+# Logs
+*.log
+
+evaluation/reports/
+requirements.lock.txt
+evaluation/reports/*.json
+venv/
