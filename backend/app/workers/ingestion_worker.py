@@ -3,7 +3,9 @@ import logging
 from uuid import UUID
 
 from backend.app.services.ingestion.jobs import process_document_ingestion
+from backend.app.core.logging import configure_logging
 
+configure_logging()
 logger = logging.getLogger(__name__)
 
 

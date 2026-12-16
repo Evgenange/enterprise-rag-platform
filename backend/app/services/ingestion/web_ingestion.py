@@ -1,10 +1,21 @@
 import httpx
 import trafilatura
 
+# Identify this program to the websites it fetches. Many sites (e.g. Wikipedia)
+# reject requests that use a generic library User-Agent.
+USER_AGENT = (
+    "ResearchKnowledgeAssistant/0.1 "
+    "(+https://github.com/Evgenange/enterprise-rag-platform)"
+)
+
 
 class WebIngestionService:
     async def fetch_page(self, url: str) -> dict[str, str]:
-        async with httpx.AsyncClient(timeout=30, follow_redirects=True) as client:
+        async with httpx.AsyncClient(
+            timeout=30,
+            follow_redirects=True,
+            headers={"User-Agent": USER_AGENT},
+        ) as client:
             response = await client.get(url)
 
         response.raise_for_status()
