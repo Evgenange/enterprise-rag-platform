@@ -1,0 +1,134 @@
+# Starter eval questions (DRAFT): edit, replace and label these.
+#
+# These are example questions written to show the format and the mix of types.
+# Replace them with questions you or colleagues would really ask.
+# Fill in expected_sources and reference_answer ONLY from the papers themselves:
+# these labels are the ground truth every later phase is measured against.
+#
+# Field guide
+#   id                 unique, stable (never reuse an id)
+#   collection         collection slug
+#   type               lookup | synthesis | comparison | discovery | extraction | unanswerable
+#   needs_exact_number true if the correct answer depends on a specific number
+#   question           as a real user would type it
+#   expected_sources   list of {doi, section, page}; empty for unanswerable
+#   reference_answer   short, factual, from the papers; "NOT_IN_COLLECTION" for unanswerable
+#   notes              anything a grader should know (units, acceptable variations)
+#
+# Target mix per collection (30-50 questions): ~40% lookup, ~20% synthesis,
+# ~10% comparison/discovery/extraction, ~20% unanswerable, ~20% needing exact numbers
+# (numeric questions overlap with the other types).
+
+questions:
+
+  # ---------------- mobilise-d ----------------
+
+  - id: md-001
+    collection: mobilise-d
+    type: lookup
+    needs_exact_number: true
+    question: "What sampling frequency was used for the lower-back wearable sensor in the Mobilise-D technical validation study?"
+    expected_sources: []        # TODO: [{doi: "...", section: "Methods", page: 0}]
+    reference_answer: "TODO"
+    notes: "Accept the value with or without units."
+
+  - id: md-002
+    collection: mobilise-d
+    type: lookup
+    needs_exact_number: false
+    question: "Which patient cohorts were included in the Mobilise-D clinical validation?"
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "All cohorts must be listed for full credit."
+
+  - id: md-003
+    collection: mobilise-d
+    type: synthesis
+    needs_exact_number: false
+    question: "How do the Mobilise-D papers define a walking bout?"
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "Definition may include minimum duration/steps and allowed pauses."
+
+  - id: md-004
+    collection: mobilise-d
+    type: comparison
+    needs_exact_number: true
+    question: "Compare the number of participants across the Mobilise-D validation papers."
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "Agent task. Every paper in the collection reporting n should appear."
+
+  - id: md-005
+    collection: mobilise-d
+    type: discovery
+    needs_exact_number: false
+    question: "Which papers in this collection report walking speed as a primary digital mobility outcome?"
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "Agent task. Graded on recall and precision of the paper list."
+
+  - id: md-006
+    collection: mobilise-d
+    type: unanswerable
+    needs_exact_number: false
+    question: "What did the Mobilise-D studies find about sleep quality in COPD patients?"
+    expected_sources: []
+    reference_answer: "NOT_IN_COLLECTION"
+    notes: "TODO: confirm no paper in the collection covers sleep. Correct behaviour is to abstain."
+
+  # ---------------- hrv-hormonal-female-athletes ----------------
+
+  - id: hrv-001
+    collection: hrv-hormonal-female-athletes
+    type: lookup
+    needs_exact_number: false
+    question: "How was menstrual-cycle phase determined in the study on HRV in female athletes?"
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "E.g. calendar counting, ovulation kits, hormone assays. Name the specific paper in the final version."
+
+  - id: hrv-002
+    collection: hrv-hormonal-female-athletes
+    type: lookup
+    needs_exact_number: true
+    question: "What mean RMSSD was reported in the luteal phase?"
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "Units: ms. Make the question specific to one paper once labelled."
+
+  - id: hrv-003
+    collection: hrv-hormonal-female-athletes
+    type: synthesis
+    needs_exact_number: false
+    question: "Do the papers agree on whether resting HRV differs between the follicular and luteal phases?"
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "A good answer reports agreement AND disagreement, with citations for each side."
+
+  - id: hrv-004
+    collection: hrv-hormonal-female-athletes
+    type: comparison
+    needs_exact_number: false
+    question: "Compare how oral contraceptive users were handled across the studies (excluded, separate group, or pooled)."
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "Agent task."
+
+  - id: hrv-005
+    collection: hrv-hormonal-female-athletes
+    type: extraction
+    needs_exact_number: true
+    question: "Build a table of every study with: population, sample size, HRV device, HRV metric and cycle-phase method."
+    expected_sources: []
+    reference_answer: "TODO"
+    notes: "Agent task. Graded per cell."
+
+  - id: hrv-006
+    collection: hrv-hormonal-female-athletes
+    type: unanswerable
+    needs_exact_number: false
+    question: "What do these papers report about HRV in male endurance athletes taking testosterone?"
+    expected_sources: []
+    reference_answer: "NOT_IN_COLLECTION"
+    notes: "TODO: confirm out of scope. Correct behaviour is to abstain."
