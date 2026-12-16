@@ -37,7 +37,7 @@ services:
     container_name: rag_worker
     env_file:
       - .env.docker
-    command: rq worker document-ingestion --url redis://redis:6379/0
+    command: rq worker document-ingestion --with-scheduler --url redis://redis:6379/0
     depends_on:
       - postgres
       - redis
