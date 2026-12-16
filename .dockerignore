@@ -1,0 +1,29 @@
+# --- Secrets: configuration comes from env_file at runtime, never baked into images ---
+.env
+.env.*
+
+# --- Version control and local environments ---
+.git
+.gitignore
+.venv
+venv
+
+# --- Python caches and test output ---
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# --- Not needed to run the app ---
+notes/
+docs/
+assets/
+evaluation/reports/
+*.log
+README.md
+ROADMAP.md
+
+# --- Editors ---
+.vscode
+.idea
