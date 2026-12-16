@@ -36,6 +36,7 @@ class DocumentStats(BaseModel):
 
 class DocumentIngestResponse(BaseModel):
     document_id: UUID
+    job_id: str | None = None
     status: str
     message: str
 

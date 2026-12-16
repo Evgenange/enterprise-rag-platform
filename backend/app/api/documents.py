@@ -1,9 +1,10 @@
 import logging
 from uuid import UUID
-
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException
+from rq import Retry
 
+from backend.app.workers.queue import ingestion_queue
 from backend.app.db.session import get_db
 from backend.app.models.document import Document
 from backend.app.schemas.document import (
@@ -15,7 +16,6 @@ from backend.app.schemas.document import (
     DocumentStatus,
 )
 from backend.app.services.documents import DocumentService
-from backend.app.services.ingestion.jobs import process_document_ingestion
 from backend.app.services.ingestion.web_ingestion import WebIngestionService
 from backend.app.services.retrieval.chunker import TextChunker
 
@@ -87,26 +87,34 @@ async def ingest_document(
 @router.post(
     "/ingest-async",
     response_model=DocumentIngestResponse,
+    status_code=202,
 )
-async def ingest_document_async(
+def ingest_document_async(
     payload: DocumentCreate,
-    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> DocumentIngestResponse:
     document_service = DocumentService(db)
     document = document_service.create_document(payload)
 
-    background_tasks.add_task(
-        process_document_ingestion,
+    job = ingestion_queue.enqueue(
+        "backend.app.workers.ingestion_worker.run_document_ingestion",
+        str(document.id),
+        job_timeout=600,
+        retry=Retry(max=2, interval=[10, 60]),
+    )
+
+    logger.info(
+        "Ingestion job queued: document_id=%s job_id=%s",
         document.id,
+        job.id,
     )
 
     return DocumentIngestResponse(
         document_id=document.id,
+        job_id=job.id,
         status="queued",
-        message="Document ingestion started in the background.",
+        message="Document ingestion queued.",
     )
-
 
 @router.get("/stats", response_model=DocumentStats)
 def get_stats(

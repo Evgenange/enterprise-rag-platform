@@ -63,6 +63,7 @@ async def process_document_ingestion(document_id: UUID) -> None:
         if document:
             document.status = "failed"
             db.commit()
+        raise
 
     finally:
         db.close()
